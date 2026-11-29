@@ -1,0 +1,20 @@
+{
+  "name": "大掃除スタンプラリー",
+  "short_name": "大掃除スタンプ",
+  "description": "年末大掃除のスタンプラリー形式チェックリスト",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1F3D36",
+  "background_color": "#F6F1E7",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
