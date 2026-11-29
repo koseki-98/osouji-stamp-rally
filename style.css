@@ -139,7 +139,7 @@ dialog {
 
 .header-title-block {
   text-align: center;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .header-kicker {
@@ -158,6 +158,96 @@ dialog {
   letter-spacing: 0.08em;
   color: #FFFDF8;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Sync Status Bar */
+.sync-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.sync-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(16, 34, 30, 0.56);
+  border: 1px solid rgba(212, 174, 106, 0.28);
+  color: rgba(250, 246, 238, 0.88);
+}
+
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--gold-light);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sync-status.is-online .sync-dot {
+  background: #7EE0A3;
+  box-shadow: 0 0 6px rgba(126, 224, 163, 0.75);
+}
+
+.sync-status.is-offline .sync-dot {
+  background: #B5BCB7;
+  box-shadow: none;
+}
+
+.sync-status.is-connecting .sync-dot {
+  background: var(--gold-light);
+  box-shadow: 0 0 5px rgba(212, 174, 106, 0.55);
+}
+
+.copy-link-button {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(212, 174, 106, 0.18);
+  border: 1px solid rgba(212, 174, 106, 0.45);
+  color: #FFF9EB;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+}
+
+.copy-link-button:hover {
+  background: rgba(212, 174, 106, 0.3);
+  border-color: rgba(231, 201, 139, 0.7);
+}
+
+.copy-link-button:active {
+  transform: scale(0.97);
+}
+
+.copy-link-button:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.copy-link-button.is-copied {
+  background: rgba(126, 224, 163, 0.22);
+  border-color: rgba(126, 224, 163, 0.65);
+  color: #E8FFF0;
+}
+
+.copy-link-icon {
+  flex-shrink: 0;
 }
 
 /* Progress Panel */
@@ -657,6 +747,74 @@ dialog {
   border-color: var(--forest);
 }
 
+/* Work Day Section & Card */
+.day-section.is-work-day {
+  background: rgba(232, 231, 226, 0.62);
+  border-color: #CFCBC2;
+  box-shadow: none;
+}
+
+.day-section.is-work-day.is-today {
+  border-color: rgba(200, 62, 43, 0.45);
+  background: rgba(238, 235, 229, 0.85);
+}
+
+.day-section.is-work-day .day-header {
+  border-bottom-color: rgba(95, 106, 100, 0.22);
+}
+
+.day-section.is-work-day .day-date-heading {
+  color: #46524E;
+}
+
+.day-progress-pill.is-work {
+  background: rgba(70, 82, 78, 0.1);
+  color: #4C5854;
+  border-color: rgba(70, 82, 78, 0.22);
+}
+
+.work-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #EAE8E2;
+  border: 1px solid #D3CFC6;
+  color: #3D4945;
+}
+
+.work-card-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(70, 82, 78, 0.1);
+  color: #56635F;
+}
+
+.work-card-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.work-card-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #3A4642;
+  line-height: 1.4;
+}
+
+.work-card-note {
+  font-size: 0.78rem;
+  color: #67726E;
+  line-height: 1.45;
+}
+
 /* Stamp Cards Grid (Stamp Sheet Cells) */
 .day-tasks {
   display: flex;
@@ -667,18 +825,9 @@ dialog {
 .task-card {
   position: relative;
   width: 100%;
-  appearance: none;
-  -webkit-appearance: none;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  min-height: 82px;
-  padding: 12px 14px 12px 16px;
+  align-items: stretch;
+  padding: 0;
   border-radius: 10px;
   background-color: var(--washi-card);
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(244, 239, 230, 0.25) 100%);
@@ -697,15 +846,6 @@ dialog {
   pointer-events: none;
 }
 
-.task-card:active {
-  transform: scale(0.985);
-}
-
-.task-card:focus-visible {
-  outline: 2.5px solid var(--forest);
-  outline-offset: 2px;
-}
-
 .task-card.is-stamped {
   background-color: var(--washi-card-done);
   border-color: rgba(200, 62, 43, 0.34);
@@ -714,6 +854,38 @@ dialog {
 
 .task-card.is-stamped::before {
   border-color: rgba(200, 62, 43, 0.2);
+}
+
+.task-card-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 82px;
+  padding: 12px 6px 12px 16px;
+  border-radius: 10px;
+  transition: transform 0.14s ease;
+}
+
+.task-card-main:active {
+  transform: scale(0.988);
+}
+
+.task-card-main:focus-visible {
+  outline: 2.5px solid var(--forest);
+  outline-offset: 2px;
 }
 
 .task-info {
@@ -726,6 +898,13 @@ dialog {
   gap: 3px;
 }
 
+.task-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+}
+
 .task-slot-no {
   font-family: var(--font-rounded);
   font-size: 0.68rem;
@@ -733,6 +912,17 @@ dialog {
   color: var(--gold);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+.task-theme {
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: #7A561F;
+  border: 1px solid rgba(182, 134, 62, 0.3);
 }
 
 .task-title {
@@ -744,8 +934,51 @@ dialog {
   overflow-wrap: anywhere;
 }
 
+.task-note {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
 .task-card.is-stamped .task-title {
   color: var(--forest-deep);
+}
+
+.task-delete-btn {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin: 7px 7px 0 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 1.05rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.task-delete-btn:hover {
+  color: var(--vermilion-deep);
+  background: var(--vermilion-soft);
+  border-color: rgba(200, 62, 43, 0.25);
+}
+
+.task-delete-btn:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 1px;
+  color: var(--vermilion-deep);
+  background: var(--vermilion-soft);
 }
 
 /* Stamp Slot & Hanko Seal */
@@ -795,7 +1028,7 @@ dialog {
   transition: stroke 0.2s ease, fill 0.2s ease;
 }
 
-.task-card:hover .paw-svg-draft {
+.task-card-main:hover .paw-svg-draft {
   stroke: var(--gold);
   fill: rgba(182, 134, 62, 0.08);
 }
@@ -903,6 +1136,156 @@ dialog {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Empty State & Inline Add-Task UI */
+.day-empty {
+  margin: 0;
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  background: rgba(252, 249, 242, 0.55);
+  border: 1px dashed var(--washi-border);
+  border-radius: 10px;
+}
+
+.day-footer {
+  margin-top: 10px;
+}
+
+.add-task-toggle-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px dashed rgba(31, 61, 54, 0.28);
+  background: rgba(31, 61, 54, 0.03);
+  color: var(--forest);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.add-task-toggle-btn:hover {
+  background: rgba(31, 61, 54, 0.08);
+  border-color: rgba(31, 61, 54, 0.45);
+}
+
+.add-task-toggle-btn:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+
+.add-task-toggle-btn[hidden] {
+  display: none;
+}
+
+.add-task-form {
+  background: var(--washi-card);
+  border: 1px solid rgba(31, 61, 54, 0.24);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-task-form[hidden] {
+  display: none;
+}
+
+.add-task-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.add-task-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.add-task-optional {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.add-task-input {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--washi-border);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-task-input:focus {
+  outline: none;
+  border-color: var(--forest);
+  box-shadow: 0 0 0 2px rgba(31, 61, 54, 0.14);
+}
+
+.add-task-error {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--vermilion-deep);
+}
+
+.add-task-error[hidden] {
+  display: none;
+}
+
+.add-task-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.add-task-cancel-btn,
+.add-task-submit-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.add-task-cancel-btn {
+  background: rgba(31, 61, 54, 0.07);
+  color: var(--forest);
+  border-color: rgba(31, 61, 54, 0.16);
+}
+
+.add-task-cancel-btn:hover {
+  background: rgba(31, 61, 54, 0.12);
+}
+
+.add-task-submit-btn {
+  background: var(--forest);
+  color: #FFFDF8;
+}
+
+.add-task-submit-btn:hover {
+  background: var(--forest-soft);
+}
+
+.add-task-cancel-btn:focus-visible,
+.add-task-submit-btn:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
 }
 
 /* Preparation & Memo Section */
@@ -1096,6 +1479,15 @@ dialog {
     width: 49px;
     height: 42px;
   }
+
+  .sync-bar {
+    gap: 6px;
+  }
+
+  .task-card-main {
+    padding: 10px 4px 10px 12px;
+    gap: 8px;
+  }
 }
 
 @media (min-width: 520px) {
@@ -1107,19 +1499,27 @@ dialog {
     padding: 14px 16px 16px;
   }
 
-  .task-card {
-    padding: 14px 18px;
+  .task-card-main {
+    padding: 14px 8px 14px 18px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .progress-fill,
   .task-card,
+  .task-card-main,
+  .task-delete-btn,
   .stamp-draft,
   .paw-svg-draft,
   .stamp-date,
   .day-progress-pill,
-  .reset-button {
+  .reset-button,
+  .sync-dot,
+  .copy-link-button,
+  .add-task-toggle-btn,
+  .add-task-input,
+  .add-task-cancel-btn,
+  .add-task-submit-btn {
     transition: none;
   }
 
