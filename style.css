@@ -329,13 +329,17 @@ body {
   background: var(--vermilion);
   border: 2px solid #FBE9E5;
   color: #FFFDF8;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 1rem;
   display: grid;
   place-items: center;
   transform: rotate(-8deg);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.celebration-paw-svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
 }
 
 .celebration-text {
@@ -749,66 +753,57 @@ body {
   place-items: center;
 }
 
-/* Uncompleted faint draft circle */
+/* Uncompleted faint paw outline draft */
 .stamp-draft {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  border: 1.5px dashed #C7BFAF;
-  background: rgba(221, 212, 196, 0.12);
   display: grid;
   place-items: center;
-  color: var(--ink-faint);
-  font-family: var(--font-serif);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  transition: opacity 0.2s ease, border-color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
-.stamp-draft::after {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border-radius: 50%;
-  border: 1px dotted rgba(182, 134, 62, 0.28);
+.paw-svg {
+  display: block;
+  width: 56px;
+  height: 56px;
+  overflow: visible;
 }
 
-.task-card:hover .stamp-draft {
-  border-color: var(--gold);
+.paw-svg-draft {
+  fill: rgba(221, 212, 196, 0.16);
+  stroke: #C4BBA9;
+  stroke-width: 2;
+  stroke-dasharray: 3.5 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s ease, fill 0.2s ease;
+}
+
+.task-card:hover .paw-svg-draft {
+  stroke: var(--gold);
+  fill: rgba(182, 134, 62, 0.08);
 }
 
 .task-card.is-stamped .stamp-draft {
   opacity: 0;
 }
 
-/* Vermilion Hanko Stamp */
+/* Vermilion Cat Paw Stamp */
 .stamp-seal {
   position: relative;
   width: 58px;
   height: 58px;
-  border-radius: 50%;
-  border: 2.5px solid var(--vermilion);
   color: var(--vermilion);
-  background: radial-gradient(circle at 38% 35%, rgba(200, 62, 43, 0.08) 0%, rgba(200, 62, 43, 0.02) 70%);
   display: grid;
   place-items: center;
-  font-family: var(--font-serif);
-  font-size: 1.62rem;
-  font-weight: 700;
-  line-height: 1;
   opacity: 0;
   pointer-events: none;
   transform: rotate(var(--stamp-angle, -8deg)) scale(0.95);
-  box-shadow: inset 0 0 0 1px rgba(200, 62, 43, 0.14);
 }
 
-/* Thin inner hanko ring */
-.stamp-seal::before {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border-radius: 50%;
-  border: 1px solid rgba(200, 62, 43, 0.75);
+.paw-svg-seal {
+  fill: currentColor;
+  filter: drop-shadow(0 1px 1px rgba(166, 47, 30, 0.18));
 }
 
 /* Ink impact ripple */
@@ -1097,6 +1092,7 @@ body {
   .progress-fill,
   .task-card,
   .stamp-draft,
+  .paw-svg-draft,
   .stamp-date,
   .day-progress-pill,
   .reset-button {
