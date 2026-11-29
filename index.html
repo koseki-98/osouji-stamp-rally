@@ -27,6 +27,20 @@
           <h1>年末大掃除スタンプラリー</h1>
         </div>
 
+        <div class="sync-bar">
+          <div class="sync-status is-connecting" id="sync-status" role="status" aria-live="polite">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="sync-status-text">接続中…</span>
+          </div>
+          <button type="button" id="copy-link-button" class="copy-link-button">
+            <svg class="copy-link-icon" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false">
+              <path d="M8.5 11.5a3.5 3.5 0 0 0 4.95 0l2.12-2.12a3.5 3.5 0 1 0-4.95-4.95L9.4 5.65" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M11.5 8.5a3.5 3.5 0 0 0-4.95 0L4.43 10.62a3.5 3.5 0 1 0 4.95 4.95l1.22-1.22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span id="copy-link-label">共有リンクをコピー</span>
+          </button>
+        </div>
+
         <section class="progress-panel" aria-label="全体の進捗">
           <div class="progress-row">
             <div class="progress-main">
@@ -381,15 +395,15 @@
 
     <footer class="app-footer">
       <button type="button" id="reset-button" class="reset-button">
-        スタンプを全部リセット
+        スタンプ・タスクをリセット
       </button>
     </footer>
   </div>
 
   <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-dialog-title">
     <div class="dialog-body">
-      <h2 id="reset-dialog-title">スタンプをすべてリセットしますか？</h2>
-      <p>これまでに押したスタンプと日付の記録がすべて消去されます。</p>
+      <h2 id="reset-dialog-title">初期状態にリセットしますか？</h2>
+      <p>スタンプをすべて消し、タスクを初期の12件に戻します。共有中の相手にも反映されます。</p>
       <div class="dialog-actions">
         <button type="button" id="cancel-reset-btn" class="dialog-btn dialog-btn-cancel">キャンセル</button>
         <button type="button" id="confirm-reset-btn" class="dialog-btn dialog-btn-confirm">リセットする</button>
@@ -397,6 +411,17 @@
     </div>
   </dialog>
 
-  <script src="./app.js" defer></script>
+  <dialog id="delete-dialog" class="reset-dialog" aria-labelledby="delete-dialog-title">
+    <div class="dialog-body">
+      <h2 id="delete-dialog-title">タスクを削除しますか？</h2>
+      <p>このタスクと押印済みのスタンプが削除されます。</p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-delete-btn" class="dialog-btn dialog-btn-cancel">キャンセル</button>
+        <button type="button" id="confirm-delete-btn" class="dialog-btn dialog-btn-confirm">削除する</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
