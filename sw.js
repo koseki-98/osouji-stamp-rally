@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'osouji-stamp-rally-v2';
+const CACHE_NAME = 'osouji-stamp-rally-v3';
 const APP_SHELL = [
   './',
   './index.html',
