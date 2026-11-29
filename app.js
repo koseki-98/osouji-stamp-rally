@@ -2,6 +2,14 @@
   'use strict';
 
   const STORAGE_KEY = 'osouji-stamp-rally-v1';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const PAW_ELLIPSES = [
+    { cx: '32', cy: '41.5', rx: '14.5', ry: '11' },
+    { cx: '13.5', cy: '29.5', rx: '5.2', ry: '7.2', transform: 'rotate(-26 13.5 29.5)' },
+    { cx: '25', cy: '19.5', rx: '5.5', ry: '7.6', transform: 'rotate(-10 25 19.5)' },
+    { cx: '39', cy: '19.5', rx: '5.5', ry: '7.6', transform: 'rotate(10 39 19.5)' },
+    { cx: '50.5', cy: '29.5', rx: '5.2', ry: '7.2', transform: 'rotate(26 50.5 29.5)' }
+  ];
 
   const SCHEDULE = [
     {
@@ -246,6 +254,26 @@
     return section;
   }
 
+  function createPawSvg(variantClass) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', `paw-svg ${variantClass}`);
+    svg.setAttribute('viewBox', '0 0 64 64');
+    svg.setAttribute('width', '56');
+    svg.setAttribute('height', '56');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+
+    for (const attrs of PAW_ELLIPSES) {
+      const ellipse = document.createElementNS(SVG_NS, 'ellipse');
+      for (const [key, value] of Object.entries(attrs)) {
+        ellipse.setAttribute(key, value);
+      }
+      svg.appendChild(ellipse);
+    }
+
+    return svg;
+  }
+
   function createTaskCard(task, dayId, slotNo) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -277,11 +305,11 @@
 
     const draft = document.createElement('span');
     draft.className = 'stamp-draft';
-    draft.textContent = '押印';
+    draft.appendChild(createPawSvg('paw-svg-draft'));
 
     const seal = document.createElement('span');
     seal.className = 'stamp-seal';
-    seal.textContent = '済';
+    seal.appendChild(createPawSvg('paw-svg-seal'));
 
     circleWrap.appendChild(draft);
     circleWrap.appendChild(seal);
